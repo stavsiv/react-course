@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="http://unpkg.com/supersimpledev/dayjs.js"> </script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        // let productCost = 10 + 2 * 8;
+        // console.log(productCost);
+        // let shippingCost = 5;
+        // let now = dayjs().format('MMMM D');
+        // console.log(now);
+        // let currentTime = dayjs().format('HH:mm:ss');
+        // const div = (
+        //     <div>
+        //         <button>Good job!</button>
+        //         <p>My name is Stav</p>
+        //         <p>Cotton socks</p>
+        //         <p>Price: 10$</p>
+        //         <button>Add to cart</button>
+        //         <p> Product cost: {productCost}$</p>
+        //         <p> Shipping cost: {shippingCost}$</p>
+        //         <p> Total cost: {productCost + shippingCost}$</p>
+
+        //         <p>Today is {now}.</p>
+        //         <p>Current time is {currentTime}.</p>
+        //     </div>
+        // );
+        // const container = document.querySelector('.js-container');
+        // ReactDOM.createRoot(container).render(div);
+
+        const root = ReactDOM.createRoot(document.querySelector('.js-container'));
+        // root.render(
+        //     <div>
+        //         <h1>Welcome to SuperSimpleDev React Course</h1>
+        //         <p>This is a simple React application.</p>
+        //     </div>
+        // );
+
+        setInterval(() => {
+            const currentTime = dayjs().format('HH:mm:ss');
+            root.render(
+                <div>
+                    <h1>Welcome to SuperSimpleDev React Course</h1>
+                    <p>This is a simple React application.</p>
+                    <p>Current time is {currentTime}.</p>
+                </div>
+            );
+        }, 1000);
+    </script>
+</body>
+
+</html>

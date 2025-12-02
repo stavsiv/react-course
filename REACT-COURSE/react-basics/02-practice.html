@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>02-practice</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="http://unpkg.com/supersimpledev/dayjs.js"> </script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        //1:
+
+        // function LoginForm() {
+        //     return (
+        //         <form>
+        //             <input type="text" placeholder="Email" />
+        //             <input type="password" placeholder="Password" />
+        //             <button>Login</button>
+        //         </form>
+        //     );
+        // }
+
+        // function App() {
+        //     return (
+        //         <>
+        //             <p>Hello, this is a practice component!, welcome to my website!</p>
+        //             <LoginForm />
+        //             <p>
+        //                 <button>Sign up</button>
+        //             </p>
+        //         </>
+        //     );
+        // }
+
+        //2: e-commerce app
+
+        function ProductDetails({ productName, price, discount, img }) {
+            return (
+                <>
+                    <p>{productName}</p>
+                    <img src={img} width="70" />
+                    <p>
+                        Price:
+                        {discount ? (
+                            <>
+                                <del>{price}$</del> → {price - price * discount}$
+                            </>
+                        ) : (
+                            `${price}$`
+                        )}
+                    </p>
+
+                    <p>Discount: {discount ? (discount * price) + '$' : 'No discount available'}</p>
+                    <button>Add to cart</button>
+                </>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <h1>Product Details Component</h1>
+                    <ProductDetails productName="Cotton Socks" price={10.90} discount={0.5} img="cotton_socks.png" />
+                    <ProductDetails productName="Tennis Balls" price={6.00} img="tennis-balls.png" />
+                    <ProductDetails productName="Plain T-Shirt" price={7.99} img="plain-t-shirt.png" />
+
+                </>
+            );
+        }
+
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+
+
+    </script>
+</body>
+
+</html>

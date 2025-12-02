@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>04-practice</title>
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+        <title>04-practice</title>
+        <style>
+            body {
+                font-family: Arial;
+                background-color: rgb(229, 235, 232);
+                margin: 0;
+                padding: 0;
+            }
+
+            .container {
+                background-color: rgb(222, 222, 222);
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .button-container {
+                display: flex;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .button {
+                background-color: rgb(25, 135, 84);
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 3px;
+                cursor: pointer;
+                font-size: 14px;
+                margin: 2px;
+            }
+
+            .button:hover {
+                background-color: rgb(20, 108, 67);
+            }
+        </style>
+    </head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="http://unpkg.com/supersimpledev/dayjs.js"> </script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function Counter() {
+            const [count, setCount] = React.useState(0);
+            const buttonRef = React.useRef(null);
+            const intervalRef = React.useRef(null);
+
+            function increment() {
+                console.log("Button clicked");
+                setCount(prevCount => prevCount + 1);
+            }
+
+            function reset() {
+                setCount(0);
+                // Stop auto click if running
+                if (intervalRef.current) {
+                    clearInterval(intervalRef.current);
+                    intervalRef.current = null;
+                }
+            }
+
+            function incrementAuto() {
+                // Prevent multiple intervals
+                if (intervalRef.current) return;
+
+                intervalRef.current = setInterval(() => {
+                    if (buttonRef.current) {
+                        buttonRef.current.click();
+                    }
+                }, 1000);
+            }
+
+            return (
+                <>
+                    <button className="button" ref={buttonRef} onClick={increment}>
+                        Clicked {count} times
+                    </button>
+                    <button className="button" onClick={reset}>
+                        Reset
+                    </button>
+                    <button className="button" onClick={incrementAuto}>
+                        Auto Click
+                    </button>
+                </>
+            );
+        }
+
+        // function Display() {
+        //     const [inputText, setInputText] = React.useState('');
+
+        //     function saveInputText(event) {
+        //         setInputText(event.target.value);
+        //     }
+
+        //     function Reset() {
+        //         setInputText('');
+        //     }
+
+        //     function Example() {
+        //         setInputText('Hello, this is an example!');
+        //     }
+
+        //     return (
+        //         <>
+        //             < input
+        //                 type="text"
+        //                 placeholder="Type your message..."
+        //                 value={inputText}
+        //                 onChange={saveInputText} />
+        //             <button onClick={Reset}>Reset</button>
+        //             <button onClick={Example}>Example</button>
+        //             <p>You typed: {inputText}</p>
+
+        //         </>
+        //     );
+        // }
+
+        function App() {
+            return (
+                <>
+                    <h1>Practice 04</h1>
+
+                    <Counter />
+                </>
+            );
+        }
+
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+
+
+    </script>
+</body>
+
+</html>

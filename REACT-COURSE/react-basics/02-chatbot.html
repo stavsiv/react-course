@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ChatBot</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="http://unpkg.com/supersimpledev/dayjs.js"> </script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        const today = dayjs().format('DD-MM-YYYY');
+        function ChatInput() {
+            return (
+                <div>
+                    <input
+                        type="text"
+                        placeholder="Type your message..." >
+                    </input >
+                    <button>Send</button>
+                </div>
+            );
+        }
+
+        function ChatMessage({ message, sender }) {
+            // const message = props.message;
+            // const sender = props.sender;
+            //const { message, sender } = props;
+
+            // if (sender === 'robot') {
+            //     return (
+            //         <div>
+            //             <img src="robot.png" width="50" />
+            //             {message}
+            //         </div>
+            //     );
+            // }
+            // return (
+            //     <div>
+            //         {message}
+            //         <img src="user.png" width="50" />
+            //     </div>
+            // );
+
+            return (
+                <div>
+                    {sender === 'robot' && (
+                        <img src="robot.png" width="50" />
+
+                    )}
+                    {message}
+                    {sender === 'user' && (
+                        <img src="user.png" width="50" />
+                    )}
+                </div>
+            );
+        }
+
+        // const app = (
+        //     <>
+        //         <h1>ChatBot Component</h1>
+        //         <ChatInput />
+        //         <ChatMessage
+        //             message="Hello Chatbot"
+        //             sender="user" />
+        //         <ChatMessage
+        //             message="Hello! how can I help you?"
+        //             sender="robot" />
+        //         <ChatMessage
+        //             message="can yo get me todays date?"
+        //             sender="user" />
+        //         <ChatMessage
+        //             message={`Today is ${today}`}
+        //             sender="robot" />
+
+        //     </>
+        // )
+
+        /* Alternative without JSX
+        //  {ChatInput()}
+        */
+
+        function App() {
+            return (
+                <>
+                    <h1>ChatBot Component</h1>
+                    <ChatInput />
+                    <ChatMessage
+                        message="Hello Chatbot"
+                        sender="user" />
+                    <ChatMessage
+                        message="Hello! how can I help you?"
+                        sender="robot" />
+                    <ChatMessage
+                        message="can yo get me todays date?"
+                        sender="user" />
+                    <ChatMessage
+                        message={`Today is ${today}`}
+                        sender="robot" />
+                </>
+            );
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>

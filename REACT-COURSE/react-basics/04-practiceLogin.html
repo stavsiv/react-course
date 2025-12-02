@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>04-practice</title>
+    <style>
+        .body {
+            font-family: Arial;
+        }
+
+        .on-button {
+            background-color: rgb(25, 135, 84);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .off-button {
+            background-color: rgb(220, 53, 69);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .form-button {
+            background-color: rgb(0, 123, 255);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="http://unpkg.com/supersimpledev/dayjs.js"> </script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        // function On() {
+        //     const [isOn, setIsOn] = React.useState(false);
+
+        //     function toggle() {
+        //         setIsOn(!isOn);
+        //     }
+
+        //     return (
+        //         <div>
+        //             <button
+        //                 className={isOn ? 'off-button' : 'on-button'}
+        //                 onClick={toggle}
+        //             >
+        //                 {isOn ? 'OFF' : 'ON'}
+        //             </button>
+        //         </div>
+        //     );
+        // }
+
+        function LoginForm() {
+            const [isOn, setIsOn] = React.useState(false);
+
+            function toggle() {
+                setIsOn(!isOn);
+            }
+
+            return (
+                <form>
+                    <p>
+                        <input type="text" placeholder="Email" />
+                    </p>
+
+                    <p>
+                        <input
+                            type={isOn ? 'text' : 'password'}
+                            placeholder="Password"
+                        />
+                        <button
+                            type="button"
+                            className={isOn ? 'off-button' : 'on-button'}
+                            onClick={toggle}
+                        >
+                            {isOn ? 'Hide' : 'Show'}
+                        </button>
+                    </p>
+
+                    <p>
+                        <button type="button" className="form-button">Sign up</button>
+                        <button type="button" className="form-button">Login</button>
+                    </p>
+                </form>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <h1>Hello, welcome to my website!</h1>
+                    <LoginForm />
+
+                </>
+            );
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+
+
+    </script>
+</body>
+
+</html>
