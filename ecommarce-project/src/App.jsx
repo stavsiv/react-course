@@ -1,9 +1,15 @@
 import { HomePage } from './Pages/HomePage'
+import { Routes, Route } from 'react-router';
 import './App.css'
 
 function App() {
   return (
-    <HomePage />
+    <Routes>
+      <Route index element={<HomePage />} />
+      <Route path="checkout" element={<div>Test checkout page</div>} />
+      {/* <Route path="/" element={<HomePage />}></Route>
+      <Route path="checkout" element={<div>Test checkout page</div>} ></Route> */}
+    </Routes>
   )
 }
 
