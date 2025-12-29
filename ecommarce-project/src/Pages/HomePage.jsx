@@ -6,7 +6,7 @@ export function HomePage() {
         <>
             <Header />
             <title>Ecommerce Project</title>
-            <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
+            <link rel="icon" type="image/png" href="/images/icons/home-favicon.png" />
             <div className="home-page">
                 <div className="products-grid">
                     <div className="product-container">
