@@ -1,4 +1,4 @@
-import { Header } from '../components/Header';
+import { Header } from '../Pages/Header.jsx';
 import { Link } from 'react-router';
 import './TrackingPage.css';
 

@@ -1,5 +1,5 @@
 import './OrdersPage.css';
-import { Header } from '../components/Header';
+import { Header } from '../Pages/Header.jsx';
 
 export function OrdersPage() {
     return (
