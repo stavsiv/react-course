@@ -1,9 +1,20 @@
 import './Header.css';
 // import { Link } from 'react-router';
 import { NavLink } from 'react-router';
-export function Header(cartItems) {
+// export function Header(cartItems = []) {
+//     let totalQuantity = 0;
+
+//     cartItems.forEach((item) => {
+//         totalQuantity += item.quantity;
+//     });
+
+export function Header({ cartItems }) {
+    const itemsArray = Array.isArray(cartItems)
+        ? cartItems
+        : (Array.isArray(cartItems?.items) ? cartItems.items : []);
+
     let totalQuantity = 0;
-    cartItems.forEach(item => {
+    itemsArray.forEach((item) => {
         totalQuantity += item.quantity;
     });
     return (
