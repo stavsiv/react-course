@@ -6,10 +6,16 @@ import './HomePage.css';
 
 export function HomePage() {
     const [products, setProducts] = useState([]);
+    const [cartItems, setCartItems] = useState([]);
     useEffect(() => {
         axios.get('http://localhost:3000/api/products')
             .then((response) => {
                 setProducts(response.data);
+            });
+
+        axios.get('http://localhost:3000/api/cart-items')
+            .then((response) => {
+                setCartItems(response.data);
             });
     }, []);
 
@@ -17,7 +23,7 @@ export function HomePage() {
 
     return (
         <>
-            <Header />
+            <Header cartItems={cartItems} />
             <title>Ecommerce Project</title>
             <link rel="icon" type="image/png" href="/images/icons/home-favicon.png" />
             <div className="home-page">
