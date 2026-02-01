@@ -1,6 +1,6 @@
 import "./OrdersPage.css";
-import { Header } from "../Pages/Header.jsx";
-import { formatMoney } from "../utils/money.js";
+import { Header } from "../Header.jsx";
+import { formatMoney } from "../../utils/money.js";
 import dayjs from "dayjs";
 import axios from "axios";
 import { useEffect, useState, Fragment } from "react";

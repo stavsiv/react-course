@@ -1,8 +1,8 @@
-import { HomePage } from './Pages/HomePage'
+import { HomePage } from './Pages/Home/HomePage'
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { CheckoutPage } from './Pages/Checkout/CheckoutPage';
-import { OrdersPage } from './Pages/OrdersPage';
+import { OrdersPage } from './Pages/Orders/OrdersPage';
 import { TrackingPage } from './Pages/TrackingPage';
 import { NotFoundPage } from './Pages/NotFoundPage';
 import { Routes, Route } from 'react-router';
