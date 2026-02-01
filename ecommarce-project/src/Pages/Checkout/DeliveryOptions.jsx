@@ -1,16 +1,16 @@
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money.js";
 
-export function DeliveryOptions(deliveryOptions, cartItem) {
+export function DeliveryOptions({ deliveryOptions = [], cartItem }) {
+    const safeOptions = Array.isArray(deliveryOptions) ? deliveryOptions : [];
 
     return (
-
         <div className="delivery-options">
             <div className="delivery-options-title">
                 Choose a delivery option:
             </div>
 
-            {deliveryOptions.map((option) => {
+            {safeOptions.map((option) => {
                 const isChecked = option.id === cartItem.deliveryOptionId;
 
                 const priceText =
@@ -29,9 +29,7 @@ export function DeliveryOptions(deliveryOptions, cartItem) {
 
                         <div>
                             <div className="delivery-option-date">
-                                {dayjs(option.estimatedDeliveryTimeMs).format(
-                                    "dddd, MMMM D"
-                                )}
+                                {dayjs(option.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
                             </div>
                             <div className="delivery-option-price">{priceText}</div>
                         </div>
@@ -40,6 +38,4 @@ export function DeliveryOptions(deliveryOptions, cartItem) {
             })}
         </div>
     );
-
-
 }
