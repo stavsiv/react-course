@@ -4,22 +4,15 @@ import { Header } from '../Pages/Header.jsx';
 //import { products } from '../../data/products.js';
 import './HomePage.css';
 
-export function HomePage() {
+export function HomePage({ cartItems }) {
     const [products, setProducts] = useState([]);
-    const [cartItems, setCartItems] = useState([]);
+
     useEffect(() => {
         axios.get('/api/products')
             .then((response) => {
                 setProducts(response.data);
             });
-
-        axios.get('/api/cart-items')
-            .then((response) => {
-                setCartItems(response.data);
-            });
     }, []);
-
-
 
     return (
         <>
@@ -81,5 +74,5 @@ export function HomePage() {
                 </div>
             </div >
         </>
-    );
+    )
 }
