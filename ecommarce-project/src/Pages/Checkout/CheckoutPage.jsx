@@ -8,12 +8,17 @@ import dayjs from 'dayjs';
 
 export function CheckoutPage({ cart = [] }) {
     const [deliveryOptions, setDeliveryOptions] = useState([]);
+    const [paymentSummery, setPaymentSummery] = useState(null);
 
     useEffect(() => {
-        axios
-            .get('/api/delivery-options?expand=estimatedDeliveryTime')
+        axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
             .then((response) => {
                 setDeliveryOptions(response.data);
+            });
+
+        axios.get('/api/payment-summary')
+            .then((response) => {
+                setPaymentSummery(response.data);
             });
     }, []);
 
@@ -102,16 +107,43 @@ export function CheckoutPage({ cart = [] }) {
                     </div>
 
                     <div className="payment-summary">
-                        <div className="payment-summary-title">Payment Summary</div>
-
-                        <div className="payment-summary-row">
-                            <div>Items (3):</div>
-                            <div className="payment-summary-money">$42.75</div>
+                        <div className="payment-summary-title">
+                            Payment Summary
                         </div>
+                        {paymentSummery && (
+                            <>
+                                <div className="payment-summary-row">
+                                    <div>Items ({paymentSummery.totalItems}):</div>
+                                    <div className="payment-summary-money">{formatMoney(paymentSummery.productCostCents)}</div>
+                                </div>
 
-                        <button className="place-order-button button-primary">
-                            Place your order
-                        </button>
+                                <div className="payment-summary-row">
+                                    <div>Shipping &amp; handling:</div>
+                                    <div className="payment-summary-money">{formatMoney(paymentSummery.shippingCostCents)}</div>
+                                </div>
+
+                                <div className="payment-summary-row subtotal-row">
+                                    <div>Total before tax:</div>
+                                    <div className="payment-summary-money">{formatMoney(paymentSummery.totalCostBeforeTaxCents
+                                    )}</div>
+                                </div>
+
+                                <div className="payment-summary-row">
+                                    <div>Estimated tax (10%):</div>
+                                    <div className="payment-summary-money">{formatMoney(paymentSummery.taxCents)}</div>
+                                </div>
+
+                                <div className="payment-summary-row total-row">
+                                    <div>Order total:</div>
+                                    <div className="payment-summary-money">{formatMoney(paymentSummery.totalCostCents)}</div>
+                                </div>
+
+                                <button className="place-order-button button-primary">
+                                    Place your order
+                                </button>
+                            </>
+                        )}
+
                     </div>
                 </div>
             </div>
