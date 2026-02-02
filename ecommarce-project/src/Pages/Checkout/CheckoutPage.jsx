@@ -13,7 +13,6 @@ export function CheckoutPage({ cart = [] }) {
     useEffect(() => {
         const fetchCheckOutData = async () => {
             let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
-            // setDeliveryOptions(response.data);
             setDeliveryOptions(Array.isArray(response.data) ? response.data : []);
 
             response = await axios.get("/api/payment-summary");
@@ -25,7 +24,7 @@ export function CheckoutPage({ cart = [] }) {
 
     return (
         <>
-            <CheckoutHeader />
+            <CheckoutHeader cart={cart} />
 
             <div className="checkout-page">
                 <div className="page-title">Review your order</div>
