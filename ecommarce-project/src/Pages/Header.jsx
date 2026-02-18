@@ -8,10 +8,10 @@ import { NavLink } from 'react-router';
 //         totalQuantity += item.quantity;
 //     });
 
-export function Header({ cartItems }) {
-    const itemsArray = Array.isArray(cartItems)
-        ? cartItems
-        : (Array.isArray(cartItems?.items) ? cartItems.items : []);
+export function Header({ cart }) {
+    const itemsArray = Array.isArray(cart)
+        ? cart
+        : (Array.isArray(cart?.items) ? cart.items : []);
 
     let totalQuantity = 0;
     itemsArray.forEach((item) => {

@@ -5,7 +5,7 @@ import { ProductsGrid } from './ProductsGrid.jsx';
 //import { products } from '../../data/products.js';
 import './HomePage.css';
 
-export function HomePage({ cartItems }) {
+export function HomePage({ cart, loadCart }) {
     const [products, setProducts] = useState([]);
 
     useEffect(() => {
@@ -18,11 +18,11 @@ export function HomePage({ cartItems }) {
 
     return (
         <>
-            <Header cartItems={cartItems} />
+            <Header cart={cart} />
             <title>Ecommerce Project</title>
             <link rel="icon" type="image/png" href="/images/icons/home-favicon.png" />
             <div className="home-page">
-                <ProductsGrid products={products} />
+                <ProductsGrid products={products} loadCart={loadCart} />
             </div >
         </>
     )
