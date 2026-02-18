@@ -15,11 +15,19 @@ export function CheckoutPage({ cart = [], loadCart }) {
             let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
             setDeliveryOptions(Array.isArray(response.data) ? response.data : []);
 
-            response = await axios.get("/api/payment-summary");
-            setPaymentSummery(response.data);
         };
 
         fetchCheckOutData();
+    }, []);
+
+    useEffect(() => {
+        const fetchPaymentSummeryData = async () => {
+
+            const response = await axios.get("/api/payment-summary");
+            setPaymentSummery(response.data);
+        };
+
+        fetchPaymentSummeryData();
     }, [cart]);
 
     return (
