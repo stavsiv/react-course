@@ -1,8 +1,26 @@
 import './Header.css';
-// import { Link } from 'react-router';
-import { NavLink } from 'react-router';
-
+import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import { useNavigate } from 'react-router';
+import { useSearchParams } from 'react-router';
 export function Header({ cart }) {
+    const navigate = useNavigate();
+
+    const [searchParams] = useSearchParams();
+    const searchText = searchParams.get('search');
+
+    // || '' is a shortcut. It means if searchText does not exist
+    // it will use a default value of ''.
+    const [search, setSearch] = useState(searchText || '');
+
+    const updateSearchInput = (event) => {
+        setSearch(event.target.value);
+    };
+
+    const searchProducts = () => {
+        navigate(`/?search=${search}`);
+    };
+
     const itemsArray = Array.isArray(cart)
         ? cart
         : (Array.isArray(cart?.items) ? cart.items : []);
@@ -22,9 +40,10 @@ export function Header({ cart }) {
                 </div>
 
                 <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
+                    <input className="search-bar" type="text" placeholder="Search"
+                        value={search} onChange={updateSearchInput} />
 
-                    <button className="search-button">
+                    <button className="search-button" onClick={searchProducts}>
                         <img className="search-icon" src="/images/icons/search-icon.png" />
                     </button>
                 </div>
