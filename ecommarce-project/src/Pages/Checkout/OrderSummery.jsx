@@ -3,6 +3,7 @@ import { DeliveryDate } from "./DeliveryDate.jsx";
 import { DeliveryOptions } from "./DeliveryOptions.jsx";
 
 export function OrderSummery({ cart = [], deliveryOptions = [], loadCart }) {
+
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 && cart.map((cartItem) => {
