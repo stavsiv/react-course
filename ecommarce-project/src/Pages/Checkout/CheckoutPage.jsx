@@ -6,7 +6,7 @@ import { PaymentSummery } from "./PaymentSummery.jsx";
 import "./CheckoutHeader.css";
 import "./CheckoutPage.css";
 
-export function CheckoutPage({ cart = [] }) {
+export function CheckoutPage({ cart = [], loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = useState([]);
     const [paymentSummery, setPaymentSummery] = useState(null);
 
@@ -20,7 +20,7 @@ export function CheckoutPage({ cart = [] }) {
         };
 
         fetchCheckOutData();
-    }, []);
+    }, [cart]);
 
     return (
         <>
@@ -30,7 +30,7 @@ export function CheckoutPage({ cart = [] }) {
                 <div className="page-title">Review your order</div>
 
                 <div className="checkout-grid">
-                    <OrderSummery cart={cart} deliveryOptions={deliveryOptions} />
+                    <OrderSummery cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart} />
 
                     <PaymentSummery paymentSummery={paymentSummery} />
                 </div>

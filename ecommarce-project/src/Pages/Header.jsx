@@ -1,12 +1,6 @@
 import './Header.css';
 // import { Link } from 'react-router';
 import { NavLink } from 'react-router';
-// export function Header(cartItems = []) {
-//     let totalQuantity = 0;
-
-//     cartItems.forEach((item) => {
-//         totalQuantity += item.quantity;
-//     });
 
 export function Header({ cart }) {
     const itemsArray = Array.isArray(cart)

@@ -2,7 +2,7 @@ import { CartItemDetails } from "./CartItemDetails.jsx";
 import { DeliveryDate } from "./DeliveryDate.jsx";
 import { DeliveryOptions } from "./DeliveryOptions.jsx";
 
-export function OrderSummery({ cart = [], deliveryOptions = [] }) {
+export function OrderSummery({ cart = [], deliveryOptions = [], loadCart }) {
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 && cart.map((cartItem) => {
@@ -11,7 +11,7 @@ export function OrderSummery({ cart = [], deliveryOptions = [] }) {
                         <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions} />
                         <div className="cart-item-details-grid">
                             <CartItemDetails cartItem={cartItem} />
-                            <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} />
+                            <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} loadCart={loadCart} />
                         </div>
                     </div>
                 );
