@@ -9,7 +9,6 @@ vi.mock('axios'); // Mock the axios module
 describe('Product component', () => {
     let product;
     let loadCart;
-
     beforeEach(() => {
         product = {
             id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -48,5 +47,11 @@ describe('Product component', () => {
             quantity: 1
         });
         expect(loadCart).toHaveBeenCalled();
+    });
+    it('selects a quantity', () => {
+        render(<Product product={product} loadCart={loadCart} />);
+
+        const quantitySelector = screen.getByTestId('product-quantity-selector');
+        expect(quantitySelector).toHaveValue('1');
     });
 });
