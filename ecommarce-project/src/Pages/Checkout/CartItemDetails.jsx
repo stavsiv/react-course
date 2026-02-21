@@ -52,17 +52,18 @@ export function CartItemDetails({ cartItem = {}, loadCart }) {
                     className="product-image"
                     src={cartItem?.product?.image}
                     alt={cartItem?.product?.name}
+                    data-testid="cart-item-image"
                 />
             </div>
 
             <div className="cart-item-details">
-                <div className="product-name">{cartItem?.product?.name}</div>
+                <div className="product-name" data-testid="cart-item-name">{cartItem?.product?.name}</div>
 
-                <div className="product-price">
+                <div className="product-price" data-testid="cart-item-price">
                     {formatMoney(cartItem?.product?.priceCents ?? 0)}
                 </div>
 
-                <div className="product-quantity">
+                <div className="product-quantity" data-testid="cart-item-quantity">
                     <span>
                         Quantity:{" "}
                         {isUpdatingQuantity ? (
@@ -83,11 +84,11 @@ export function CartItemDetails({ cartItem = {}, loadCart }) {
                         {isUpdatingQuantity ? "Save" : "Update"}
                     </span>
 
-                    <span className="delete-quantity-link link-primary" onClick={deleteCartItem}>
+                    <span className="delete-quantity-link link-primary" data-testid="cart-item-delete-quantity-link" onClick={deleteCartItem}>
                         Delete
                     </span>
                 </div>
-            </div>
+            </div >
         </>
     );
 }

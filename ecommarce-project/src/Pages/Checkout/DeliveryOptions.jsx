@@ -27,11 +27,14 @@ export function DeliveryOptions({ deliveryOptions = [], cartItem, loadCart }) {
                 };
                 return (
                     <div key={option.id} className="delivery-option"
-                        onClick={updateDeliveryOption}>
+                        onClick={updateDeliveryOption}
+                        data-testid="delivery-option">
+
                         <input
                             type="radio"
                             className="delivery-option-input"
                             name={`delivery-option-${cartItem.productId}`}
+                            data-testid="delivery-option-input"
                             defaultChecked={isChecked}
                         />
 

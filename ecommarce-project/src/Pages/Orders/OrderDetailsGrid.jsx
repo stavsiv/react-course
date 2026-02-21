@@ -5,7 +5,8 @@ import axios from "axios";
 
 export function OrderDetailsGrid({ order, loadCart }) {
     return (
-        <div className="order-details-grid">
+        <div className="order-details-grid"
+            data-testid="order-product-details">
             {order.products?.map((orderProduct) => {
                 const addToCart = async () => {
                     await axios.post("/api/cart-items", {
@@ -37,7 +38,8 @@ export function OrderDetailsGrid({ order, loadCart }) {
                                 {dayjs(orderProduct.estimatedDeliveryTimeMs).format("MMMM D")}
                             </div>
 
-                            <div className="product-quantity">
+                            <div className="product-quantity"
+                                data-testid="order-product-quantity">
                                 Quantity: {orderProduct.quantity}
                             </div>
 
