@@ -14,6 +14,16 @@ describe('formatMoney', () => {
     it('handles zero cents', () => {
         expect(formatMoney(0)).toBe('$0.00');
     });
+
+    // it('handles negative cents', () => {
+    //     expect(formatMoney(-100)).toBe('$-1.00');
+    //     expect(formatMoney(-900)).toBe('$-9.00');
+    // });
+
+    it('handles negative cents', () => {
+        expect(formatMoney(-100)).toBe('-$1.00');
+        expect(formatMoney(-900)).toBe('-$9.00');
+    });
 });
 
 
