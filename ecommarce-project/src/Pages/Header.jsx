@@ -1,7 +1,7 @@
 import './Header.css';
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { useSearchParams } from 'react-router';
 export function Header({ cart }) {
     const navigate = useNavigate();
