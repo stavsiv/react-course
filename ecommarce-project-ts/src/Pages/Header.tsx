@@ -4,7 +4,16 @@ import { NavLink } from 'react-router-dom';
 // import { useNavigate } from 'react-router-dom';
 // import { useSearchParams } from 'react-router-dom';
 import { useNavigate, useSearchParams } from "react-router-dom";
-export function Header({ cart }) {
+
+type HeaderProps = {
+    cart: {
+        productId: string;
+        quantity: number;
+        deliveryOptionId: string;
+    }[];
+};
+
+export function Header({ cart }: HeaderProps) {
     const navigate = useNavigate();
 
     const [searchParams] = useSearchParams();
@@ -14,7 +23,7 @@ export function Header({ cart }) {
     // it will use a default value of ''.
     const [search, setSearch] = useState(searchText || '');
 
-    const updateSearchInput = (event) => {
+    const updateSearchInput = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearch(event.target.value);
     };
 
@@ -22,12 +31,10 @@ export function Header({ cart }) {
         navigate(`/?search=${search}`);
     };
 
-    const itemsArray = Array.isArray(cart)
-        ? cart
-        : (Array.isArray(cart?.items) ? cart.items : []);
+    const itemsArray = Array.isArray(cart) ? cart : [];
 
     let totalQuantity = 0;
-    itemsArray.forEach((item) => {
+    itemsArray.forEach((item: { quantity: number }) => {
         totalQuantity += item.quantity;
     });
     return (
